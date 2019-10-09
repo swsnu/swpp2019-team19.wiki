@@ -1,7 +1,7 @@
 ## Feature : posting suggestion
-As a SNUBot user who received unsatisfactory answer from SNUBot
-I want to participate in teaching process
-So that other users can get proper information from SNUBot
+As a SNUBot user who received unsatisfactory answer from SNUBot  
+I want to participate in teaching process  
+So that other users can get proper information from SNUBot  
 
 ### Button
 * Write button
