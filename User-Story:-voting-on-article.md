@@ -1,7 +1,7 @@
 ## Feature : Voting on article
- As a SNUBot user who found some interesting suggestion on community board.
-I want to vote on that suggestion
-So that, SNUBot quickly reflects that interesting idea
+ As a SNUBot user who found some interesting suggestion on community board.  
+I want to vote on that suggestion  
+So that, SNUBot quickly reflects that interesting idea  
 
 ### Button
 * like button 
