@@ -1,7 +1,7 @@
 ## Feature: sorting article at board
-As a SNUBot community user
-I want to sort the articles in my preferred order like, the most recommended or the latest
-So that I can see the articles easily
+As a SNUBot community user  
+I want to sort the articles in my preferred order like, the most recommended or the latest  
+So that I can see the articles easily  
 
 ### Form Fields
 * Sorting
