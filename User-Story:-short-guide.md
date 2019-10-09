@@ -1,8 +1,8 @@
 
 ## Feature: short guide
-As a SNUBot User who are not familiar with SNUBot,
-I want to know how to use the SNUBot,
-So that  I can use SNUBot well or efficiently.
+As a SNUBot User who are not familiar with SNUBot,  
+I want to know how to use the SNUBot,  
+So that  I can use SNUBot well or efficiently.  
 
 ### Container
 * chat box
