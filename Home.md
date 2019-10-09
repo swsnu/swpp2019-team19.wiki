@@ -28,8 +28,9 @@ If you are the person who had bad experience like above and want some better ser
 
 ## User Stories
 
-### [User Story: posting suggestion](full-URL-of-wiki-page)
-### [User Story: short guide](full-URL-of-wiki-page)
-### [User Story: voting on article](full-URL-of-wiki-page)
-### [User Story: sorting article at board](full-URL-of-wiki-page)
-### [User Story: search article](full-URL-of-wiki-page)
+### [User Story: posting suggestion](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-posting-suggestion)
+### [User Story: short guide](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-short-guide)
+### [User Story: voting on article](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-voting-on-article)
+### [User Story: sorting article at board](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-sorting-article-at-board)
+### [User Story: search article](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-search-article)
+### [User Story: tag filtering](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-tag-filtering)
