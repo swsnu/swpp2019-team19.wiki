@@ -1,7 +1,7 @@
 ## Feature: search article
-As a SNUBot user who participate in community
-I want to search keyword at article list
-So that I can see whether previous suggestion exists or not.
+As a SNUBot user who participate in community  
+I want to search keyword at article list  
+So that I can see whether previous suggestion exists or not.  
 
 ### Form Fields
 * Search Type
