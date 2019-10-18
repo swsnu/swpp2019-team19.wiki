@@ -1,5 +1,3 @@
-# Requirements and Specification
-
 ver 1.0.1 (2019-10-04)
 
 ## Team Information
