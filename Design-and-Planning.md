@@ -95,7 +95,7 @@ And relations between react containers and redux states are as follows:
 ##### chat
 * onClickSubmit
 > call `Chat.send` with `question`  
-> set `question` to `””`  
+> set `question` to `""`  
 
 ##### communityMain
 * constructor
