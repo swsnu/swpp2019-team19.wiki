@@ -333,8 +333,8 @@ RESTful APIs are as following:
 | **User**    | `/api/signup/`              | X                     | Create new user              | X                      | X                        |
 |             | `/api/signin/`              | X                     | Log in                       | Change password        | X                        |
 |             | `/api/signout/`             | Log out               | X                            | X                      | X                        |
-| **Article** | `/api/boards/`              | X                     | Create article               | X                      | X                        |
-|             | `/api/article/`             | X                     | Get Article by posted option | X                      | X                        |
+| **Article** | `/api/boards/`              | X                     | Get Article by posted option               | X                      | X                        |
+|             | `/api/article/`             | X                     | Create article | X                      | X                        |
 |             | `/api/article/:article_id/` | Get specified article | X                            | Edit specified article | Delete specified article |
 | **Vote**    | `/api/vote/:vote_id/`       | X                     | X                            | update specified vote  | X                        |
 | **Chat**    | `/chat/`                    | X                     | user input                   | X                      | X                        |
