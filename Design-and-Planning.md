@@ -328,17 +328,16 @@ Note:	in edit or create, if user signs out, what would & should happen?
 ## Design Details - Backend
 RESTful APIs are as following:
 
-| Model       | API                       | GET                   | POST                              | PUT                    | DELETE                   |
-| ----------- | ------------------------- | --------------------- | --------------------------------- | ---------------------- | ------------------------ |
-| **User**    | `/signup/`                | X                     | Create new user                   | X                      | X                        |
-|             | `/login/`                 | X                     | Log in                            | X                      | X                        |
-|             | `/logout/`                | Log out               | X                                 | X                      | X                        |
-|             | `/user/:id/`              | Get specific user     | X                                 | Edit specific user     | Delete specific user     |
-| **Article** | `/community/`             | X                     | Create article                    | X                      | X                        |
-|             | `/community/:board_name/` | X                     | Post option for filtering article | X                      | X                        |
-|             | `/community/:board/:id/`  | Get specified article | X                                 | Edit specified article | Delete specified article |
-| **Vote**    | `/community/:board/:id/`  | X                     | X                                 | update specific vote   |                          |
-| **Chat**    | `/chat/`                  | X                     | user input                        | X                      | X                        |
+| Model       | API                         | GET                   | POST                         | PUT                    | DELETE                   |
+| ----------- | --------------------------- | --------------------- | ---------------------------- | ---------------------- | ------------------------ |
+| **User**    | `/api/signup/`              | X                     | Create new user              | X                      | X                        |
+|             | `/api/signin/`              | X                     | Log in                       | Change password        | X                        |
+|             | `/api/signout/`             | Log out               | X                            | X                      | X                        |
+| **Article** | `/api/boards/`              | X                     | Create article               | X                      | X                        |
+|             | `/api/article/`             | X                     | Get Article by posted option | X                      | X                        |
+|             | `/api/article/:article_id/` | Get specified article | X                            | Edit specified article | Delete specified article |
+| **Vote**    | `/api/vote/:vote_id/`       | X                     | X                            | update specified vote  | X                        |
+| **Chat**    | `/chat/`                    | X                     | user input                   | X                      | X                        |
 
 
 ## Implementation Plan
