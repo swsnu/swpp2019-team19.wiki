@@ -16,4 +16,21 @@ We can help mitigate these problems with SNUBot. You can just ask it naturally a
 
 ## Demo plans
 
-> Todos
+Example
+
+#### ASK part
+> 1. Basic Chat page where users can ask questions. Just say 'Hi' to SNUBot.
+
+#### Community Part
+> 1. Login page for further use of SNUBot.
+> 2. After logged in user can access to Community Boards.
+> 3. Surfing All board, Hot board.
+> 4. Go into the articles. 
+> 5. Vote and cancel.
+> 7. Going back to board.
+> 8. Changes in Hot board
+
+#### About
+
+> 1. Get some information from long guide section in about page.
+> 2. Check information about developers
