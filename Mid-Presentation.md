@@ -1,16 +1,15 @@
 ## Team Information
-Minjun Kim | Myeonghwan Ahn | Seongmin Park | Sungbin Park
+> 1. Service Intro (1.5 min)
+> 2. Demo play (3.5 min)
+> 3. QnA (3 min)
 
 ## Project Abstract
 
-As a member of SNU, there are things that are not well-informed  regarding campus life, such as cafeteria menus, registration due date, etc. If you need some of them and google it, then the result will mostly be in the form of *.snu.ac.kr, which are not only hard-to-read in mobile devices but also not so informative in short and golden period of time.  
+> 1. Why we made it?
+ 
+> 2. About SNUBot
 
-Furthermore, there are things that are not open to public web and sometimes accessing those sites manually is
-> 1. impossible if you don’t know them (they are not shown on result of search engines)
-> 2. cumbersome because you have to sign up & sign in to get information you need
-> 3. not so productive (you have to do many things manually & oftentimes those sites are distracting)  
-  
-We can help mitigate these problems with SNUBot. You can just ask it naturally as to your friends! SNUBot will answer anything it knows about what you ask. Also, users can teach anything what SNUBot doesn’t know via community effort.
+> 3. Further implementation
 
 ## Demo plans
 
