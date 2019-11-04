@@ -19,6 +19,6 @@ So that writer can elaborate and develop writer's own opinion
 2. user have some questions or want to give some opinion on article.
 3. user can see the comments on that article from other user.
 4. user can write a comment on 'comment-content' form.
-5. if not logged in, user is directed to login page when user click the 'comment' button.
-6. after login, user can click the 'comment' button and user can see refreshed page with user's comment.
+5. if not logged in, user is directed to login page when user click the 'comment-write-button'.
+6. after login, user can click the 'comment-write-button' and user can see refreshed page with user's comment.
 7. if user exits while writing comment, ask user to make sure using 'react bootstrap confirm'
