@@ -3,8 +3,7 @@ As a SNUBot user who want to navigate through many many articles
 I want to navigate easily
 So that I can navigate through many articles easily.
 
-### Button
-* Pagination
+### Pagination
 > - id: `board-pagination`
 > - action: change `searchOption.currentPageNumber` as selected and `fetch`
 
