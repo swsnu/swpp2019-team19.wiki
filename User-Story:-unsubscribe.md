@@ -24,14 +24,14 @@ So that I can delete my personal information on SNUBot server.
 
 
 ### Acceptance test:
-#### 1: subscribe and then confirm
+#### 1: unsubscribe and then confirm
 1. at `account` page, user can see new `unsubscribe-button`.
 2. user clicks `unsubscribe-button`
 3. `double-check-modal` shows up
 4. user clicks `confirm-button`
 5. user is redirected to `chat` page
 
-#### 2: subscribe and then refute
+#### 2: unsubscribe and then refute
 1. at `account` page, user can see new `unsubscribe-button`.
 2. user clicks `unsubscribe-button`
 3. `double-check-modal` shows up
