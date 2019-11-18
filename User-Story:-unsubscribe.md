@@ -29,7 +29,7 @@ So that I can delete my personal information on SNUBot server.
 2. user clicks `unsubscribe-button`
 3. `double-check-modal` shows up
 4. user clicks `confirm-button`
-5. user is redirected to `chat` page
+5. user is redirected to `signin` page
 
 #### 2: unsubscribe and then refute
 1. at `account` page, user can see new `unsubscribe-button`.
