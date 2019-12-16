@@ -7,7 +7,7 @@ Minjun Kim | Myeonghwan Ahn | Seongmin Park | Sungbin Park
 &nbsp;System architecture follows MVC(model-view-controller) design pattern:
 <center><img src="https://github.com/swsnu/swpp2019-team19/blob/master/images/System_Architecture.png"></center>
    
-&nbsp;There are 11 views and 4 models.
+&nbsp;There are 7 views and 5 models for client, 22 views and 5 model for admin.
 
 ### Model
 &nbsp;Here is E-R (Entity Relationship) diagram for model design.
@@ -70,7 +70,7 @@ Minjun Kim | Myeonghwan Ahn | Seongmin Park | Sungbin Park
 &nbsp;Controller design is as follows:
 <center><img src="https://github.com/swsnu/swpp2019-team19/blob/master/images/Controller.png"></center>
   
-&nbsp;Left side is view part(frontend) and right side is model part(backend). Left to right arrow represents request from view, and right to left arrow represents response with data from model.
+&nbsp;Left side is view part(frontend) and right side is model part(backend). Left to right arrow represents request which does not need response's data. Right to left arrow represents request which need response's data from model.
 
 ## Design Details - Frontend
 ### Organization
