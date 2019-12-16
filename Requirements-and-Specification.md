@@ -38,7 +38,4 @@ If you are the person who had bad experience like above and want some better ser
 #### [User Story : Account Info](https://github.com/swsnu/swpp2019-team19/wiki/User-Story-:-Account-Info)
 #### [User Story: pagination](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-pagination)
 #### [User Story: nickname](https://github.com/swsnu/swpp2019-team19/wiki/User-Story:-nickname)
-
-### Not Done
-
 #### [User Story : Article Editing](https://github.com/swsnu/swpp2019-team19/wiki/User-Story-:-Article-Editing)
