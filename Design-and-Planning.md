@@ -325,45 +325,67 @@ Note:	in edit or create, if user signs out, what would & should happen?
 > update `chatHistory` and `chatAck`  
 
 
-## Design Details - Backend
-RESTful APIs are as following:
+### Backend Design
 
-| Model       | API                         | GET                   | POST                         | PUT                    | DELETE                   |
-| ----------- | --------------------------- | --------------------- | ---------------------------- | ---------------------- | ------------------------ |
-| **User**    | `/api/signup/`              | X                     | Create new user              | X                      | X                        |
-|             | `/api/signin/`              | X                     | Log in                       | Change password        | X                        |
-|             | `/api/signout/`             | Log out               | X                            | X                      | X                        |
-| **Article** | `/api/boards/`              | X                     | Get Article by posted option               | X                      | X                        |
-|             | `/api/article/`             | X                     | Create article | X                      | X                        |
-|             | `/api/article/:article_id/` | Get specified article | X                            | Edit specified article | Delete specified article |
-| **Vote**    | `/api/vote/:vote_id/`       | X                     | X                            | update specified vote  | X                        |
-| **Chat**    | `/chat/`                    | X                     | user input                   | X                      | X                        |
+RESTful APIs are as following.
 
+`for User`
 
-## Implementation Plan
+| Model                   | API                         | GET                      | POST                              | PUT                      | DELETE                   |
+| ----------------------- | --------------------------- | ------------------------ | --------------------------------- | ------------------------ | ------------------------ |
+| **User**                | `/api/signup/`              | X                        | Create new user                   | X                        | X                        |
+|                         | `/api/signin/`              | X                        | Sign in                           | Change password          | X                        |
+|                         | `/api/signout/`             | Sign out                 | X                                 | X                        | X                        |
+| **Article**             | `/api/boards/`              | X                        | Get article list by posted option | X                        | X                        |
+|                         | `/api/article/`             | X                        | Create new article                | X                        | X                        |
+|                         | `/api/article/:article_id/` | Get specified article    | X                                 | Edit specified article   | Delete specified article |
+| **Vote**                | `/api/vote/:vote_id/`       | X                        | X                                 | update specified vote    | X                        |
+| **Comment**             | `/api/vote/:vote_id/`       | Get comment list         | Create new comment                | update specified comment | Delete specified comment |
+| **Story**<br>**Intent** | `/api/category/`            | Get sample question list | X                                 | X                        | X                        |
+| **Chat**                | `/webhooks/rest/wehbook/`   | X                        | user input                        | X                        | X                        |
 
-&nbsp;This implementation plan gives the division of work into sprints. We divide implementation plan not by page, but by feature as some pages in our service has more than one feature. Most of the time will be spent implementing and improving chatbot system as NLP feature is the most important feature in our SNUbot service. Our service have not only static data, such as, override forms and course information, but also dynamic data, such as, today's cafeteria menu and period of application for scholarship. So we will make web crawler and script files that regularly train model with dynamic data. Ways to take care of data is to be determined.
+`for Admin`
 
-| Feature                       | Difficulties<br>(1 to 5) | Time<br>(hour) | Sprints | Note                                                        |
-| ----------------------------- | ------------------------ | -------------- | ------- | ----------------------------------------------------------- |
-| Chatbot(NLP)                  | 5                        | infinity       | 3 to 6  | implement NLP open source                                   |
-| Navbar&Sidebar                | 2                        | 60             | 3       |                                                             |
-| Chatbot UI                    | 2                        | 60             | 3       |                                                             |
-| Login                         | 1                        | 30             | 3       |                                                             |
-| Sign up                       | 1                        | 30             | 3       |                                                             |
-| short guide                   | 1                        | 10             | 3       |                                                             |
-| give some guide               | 1                        | 10             | 3       |                                                             |
-| show all board                | 2                        | 40             | 3       |                                                             |
-| show article list             | 2                        | 50             | 3       |                                                             |
-| show specific article         | 3                        | 50             | 3       |                                                             |
-| edit specific article         | 2                        | 40             | 3       |                                                             |
-| voting on article             | 3                        | 40             | 3       |                                                             |
-| sorting article at board page | 2                        | 40             | 3       |                                                             |
-| search article                | 2                        | 40             | 4       |                                                             |
-| tag filtering                 | 3                        | 40             | 4       |                                                             |
-| crawler                       | 4                        | 100            | 4       | we have to process crawling data<br> to train our NLP model |
-| python script(file I/O)       | 4                        | 100            | 5       | make train data using static data<br> and crawling data     |
-| python script(update model)   | 4                        | 100            | 5       | train and replace exist model                               |
+| Model                                                           | API                                  | GET                                                          | POST              | PUT                   | DELETE                  |
+| --------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ | ----------------- | --------------------- | ----------------------- |
+| **Intent**                                                      | `/rasa_[:language]/intents/`         | Get intent list                                              | Create new intent | X                     | X                       |
+|                                                                 | `/rasa_[:language]/intent_detail/`   | Get specified intent                                         | X                 | Edit specified intent | Delete specified intent |
+| **Action**                                                      | `/rasa_[:language]/actions/`         | Get action list                                              | Create new action | X                     | X                       |
+|                                                                 | `/rasa_[:language]/action_detail/`   | Get specified action                                         | X                 | Edit specified action | Delete specified action |
+| **Story**                                                       | `/rasa_[:language]/stories/`         | Get story list                                               | Create new story  | X                     | X                       |
+|                                                                 | `/rasa_[:language]/story_detail/`    | Get specified story                                          | X                 | Edit specified story  | Delete specified story  |
+| **Entity**                                                      | `/rasa_[:language]/entities/`        | Get entity list                                              | Create new entity | X                     | X                       |
+|                                                                 | `/rasa_[:language]/entity_detail/`   | Get specified entity                                         | X                 | Edit specified entity | Delete specified entity |
+| **slot**                                                        | `/rasa_[:language]/slots/`           | Get slot list                                                | Create new slot   | X                     | X                       |
+|                                                                 | `/rasa_[:language]/slot_detail/`     | Get specified slot                                           | X                 | Edit specified slot   | Delete specified slot   |
+| **Intent**<br>**Action**<br>**Story**<br>**Entity**<br>**Slot** | `/rasa_[:language]/make_file/`       | X                                                            | user input        | X                     | X                       |
+| **None**                                                        | `/admin_command/replace_rasa_model/` | run script that update rasa model and print it to train file | X                 | X                     | X                       |
+| **None**                                                        | `/admin_command/update_server/`      | set flag at redis                                            | X                 | X                     | X                       |
+
+In the server, running script check flag in redis regularly. When flag is on, it train rasa and restart all backends.
+
+### Implementation Plan
+
+This implementaion plan gives the division of work into sprints. Some page in our service has more than one feature, we divide implementation plan not by page, but by feature. Because NLP feature is the most important feature in our SNUbot services, most of the time will be implementing and improving chatbot system. And our service have not only static data such as override forms and course information, but also dynamic data such as today's meal menu and period of application for scholarship. So we will make crawler and script file that regulary train model static data and crawler's output. The way how to care data is to be determined.
+
+| Feature                       | Difficulties<br>(1 to 5) | Time<br>(hour) | Sprints | Note                                                    |
+| ----------------------------- | ------------------------ | -------------- | ------- | ------------------------------------------------------- |
+| Chatbot(NLP)                  | 5                        | infinity       | 3 to 6  | implement NLP open source                               |
+| Navbar&Sidebar                | 2                        | 6              | 3       |                                                         |
+| Chatbot UI                    | 2                        | 6              | 3       |                                                         |
+| Login                         | 1                        | 3              | 3       |                                                         |
+| Sign up                       | 1                        | 3              | 3       |                                                         |
+| give some guide               | 3                        | 4              | 3       |                                                         |
+| show all board                | 3                        | 10             | 3       |                                                         |
+| show specific article         | 3                        | 5              | 3       |                                                         |
+| edit specific article         | 2                        | 4              | 3       |                                                         |
+| voting on article             | 3                        | 4              | 3       |                                                         |
+| sorting article at board page | 2                        | 4              | 3       |                                                         |
+| search article                | 2                        | 4              | 4       |                                                         |
+| tag filtering                 | 3                        | 4              | 4       |                                                         |
+| rasa custom action            | 4                        | 10             | 4       | custom action for request information(via http request) |
+| python script(file I/O)       | 4                        | 10             | 5       | make train data using django model                      |
+| python script(update model)   | 4                        | 10             | 5       | train and replace exist model                           |
 
 ## Testing Plan
 
@@ -377,7 +399,6 @@ RESTful APIs are as following:
 * React: Jest and Enzyme
 * Django: Python unit test
 
-### Acceptance & Integration Testing
-&nbsp;Since Cucumber allows automation of functional validation in easily readable and understandable format, we will use Cucumber for acceptance test. For integration testing, we will use Travis CI.
-* Acceptance Testing: Cucumber
+### Integration Testing
+&nbsp;Since Travis CI check install, build, integration, we will use it for Integration Testing. 
 * Integration Testing: Travis CI
