@@ -371,21 +371,21 @@ This implementaion plan gives the division of work into sprints. Some page in ou
 | Feature                       | Difficulties<br>(1 to 5) | Time<br>(hour) | Sprints | Note                                                    |
 | ----------------------------- | ------------------------ | -------------- | ------- | ------------------------------------------------------- |
 | Chatbot(NLP)                  | 5                        | infinity       | 3 to 6  | implement NLP open source                               |
-| Navbar&Sidebar                | 2                        | 6              | 3       |                                                         |
-| Chatbot UI                    | 2                        | 6              | 3       |                                                         |
-| Login                         | 1                        | 3              | 3       |                                                         |
-| Sign up                       | 1                        | 3              | 3       |                                                         |
-| give some guide               | 3                        | 4              | 3       |                                                         |
-| show all board                | 3                        | 10             | 3       |                                                         |
-| show specific article         | 3                        | 5              | 3       |                                                         |
-| edit specific article         | 2                        | 4              | 3       |                                                         |
-| voting on article             | 3                        | 4              | 3       |                                                         |
-| sorting article at board page | 2                        | 4              | 3       |                                                         |
-| search article                | 2                        | 4              | 4       |                                                         |
-| tag filtering                 | 3                        | 4              | 4       |                                                         |
-| rasa custom action            | 4                        | 10             | 4       | custom action for request information(via http request) |
-| python script(file I/O)       | 4                        | 10             | 5       | make train data using django model                      |
-| python script(update model)   | 4                        | 10             | 5       | train and replace exist model                           |
+| Navbar&Sidebar                | 2                        | 10              | 3       |                                                         |
+| Chatbot UI                    | 3                        | 20              | 6       |                                                         |
+| Login                         | 1                        | 8              | 3       |                                                         |
+| Sign up                       | 1                        | 6              | 3       |                                                         |
+| give some guide               | 3                        | 9              | 3       |                                                         |
+| show all board                | 3                        | 16             | 3       |                                                         |
+| show specific article         | 3                        | 8              | 3       |                                                         |
+| edit specific article         | 2                        | 8              | 3       |                                                         |
+| voting on article             | 3                        | 8              | 3       |                                                         |
+| sorting article at board page | 2                        | 6              | 3       |                                                         |
+| search article                | 2                        | 6              | 4       |                                                         |
+| tag filtering                 | 3                        | 6              | 4       |                                                         |
+| rasa custom action            | 4                        | 40             | 4       | custom action for request information(via http request) |
+| python script(file I/O)       | 4                        | 30             | 5       | make train data using django model                      |
+| python script(update model)   | 4                        | 30             | 5       | train and replace exist model                           |
 
 ## Testing Plan
 
@@ -400,5 +400,5 @@ This implementaion plan gives the division of work into sprints. Some page in ou
 * Django: Python unit test
 
 ### Integration Testing
-&nbsp;Since Travis CI check install, build, integration, we will use it for Integration Testing. 
+&nbsp;Since Travis CI check install, build and integration, we will use it for Integration Testing. 
 * Integration Testing: Travis CI
