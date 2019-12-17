@@ -340,7 +340,7 @@ RESTful APIs are as following.
 |                         | `/api/article/`             | X                        | Create new article                | X                        | X                        |
 |                         | `/api/article/:article_id/` | Get specified article    | X                                 | Edit specified article   | Delete specified article |
 | **Vote**                | `/api/vote/:vote_id/`       | X                        | X                                 | update specified vote    | X                        |
-| **Comment**             | `/api/vote/:vote_id/`       | Get comment list         | Create new comment                | update specified comment | Delete specified comment |
+| **Comment**             | `/api/comment/:id/`       | Get comment list         | Create new comment                | update specified comment | Delete specified comment |
 | **Story**<br>**Intent** | `/api/category/`            | Get sample question list | X                                 | X                        | X                        |
 | **Chat**                | `/webhooks/rest/wehbook/`   | X                        | user input                        | X                        | X                        |
 
