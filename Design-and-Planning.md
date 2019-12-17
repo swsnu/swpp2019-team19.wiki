@@ -267,36 +267,41 @@ And relations between react containers and redux states are as follows:
 > `GET /admin_command/replace`<br>
 
 ##### Article
-* post
-> send backend post, `articleTitle`, `articleContent`  
-> set `Article` as posted (`articleTitle`, `articleContent`)  
-* edit
-> send backend edit, `articleID`, `articleTitle`, `articleContent`  
-> set `Article` as updated (`articleTitle`, `articleContent`)  
-* delete
-> send backend delete, `articleID`  
-> set `Article` as empty, `ArticleAck` as `False`  
-* fetchThumbnails
-> send backend fetchThumbnails (GET /community)  
-> update `Thumbnails` and `ThumbnailsAck`  
-* clearThumbnails
-> clear `Thumbnails` and `ThumbnailsAck`  
-* fetchList
-> send backend `sessionStorage.searchOptions`  
-> update `ArticlesList` and `ArticlesAck`  
-* clearList
-> clear `ArticlesList` and `ArticlesListAck`  
-* fetch
-> send backend `articleID`  
-> update `Article`, `ArticleAck`  
-* clear
-> clear `Article` and `ArticleAck`  
-* like
-> send backend like, `articleID`  
-> update `Article` if successful  
-* dislike
-> send backend dislike, `articleID`  
-> update `Article` if successful  
+* fetchArticle
+> `GET /api/article/${given_id}`<br>
+> dispatch with `FETCH_ARTICLE` and set redux state with response data<br>
+* clearArticle
+> dispatch with `CLEAR_ARTICLE` and clear `article` of redux state<br>
+* postArticle
+> `POST /api/article/`<br>
+> dispatch with `POST_ARTICLE`, set `article` and edit  `articleList` of redux state<br>
+* editArticle
+> `PUT /api/article/${given_id}`<br>
+> dispatch with `EDIT_ARTICLE_TAG`, set `article` and edit `articleList`, `articleListHot`, `articleListAll` of redux state<br> 
+* editArticleTag
+> `PUT /api/article/${given_id}`<br>
+> dispatch with `EDIT_ARTICLE_TAG`, set `article` and edit `articleList`, `articleListHot`, `articleListAll` of redux state<br>
+* deleteArticle
+> `DELETE /api/article/${given_id}`<br>
+> dispatch with `DELETE_ARTICLE`, empty `article` of redux state<br>
+* fetchAllBoard
+> `POST /api/boards/`<br>
+> dispatch with `FETCH_ALL_BOARD` and set `articleListAll` of redux state
+* clearAllBoard
+> dispatch with `CLEAR_ALL_BOARD` and reset `articleListAll` of redux state
+* fetchHotBoard
+>  `POST /api/boards/`<br>
+> dispatch with `FETCH_ALL_BOARD` and set `articleListAll` of redux state
+* clearHotBoard
+> dispatch with `CLEAR_HOT_BOARD` and reset `articleListHot` of redux state
+* fetchArticleList
+> `POST /api/boards/`<br>
+> dispatch with `FETCH_ARTICLE_LIST` and set `articleList`, `articlePages` of redux state
+* clearArticleList
+> dispatch with `CLEAR_ARTICLE_LIST` and reset `articleList`, `articlePages` of redux state
+* putVote
+> `PUT /api/vote/${given_id}`<br>
+> dispatch with `VOTE` and update `article`, `articleList`, `articleListAll`, `articleListHot` of redux state
 
 ##### Chat
 * send
