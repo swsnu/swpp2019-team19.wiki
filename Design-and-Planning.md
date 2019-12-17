@@ -109,22 +109,26 @@ Note:	not using `componentWillUnmount` because of timing issue
 * onClickSignupButton
 > redirect to `/signup`  
 * onClickSigninButton
-> call `User.signin` with `userID` and `password`   
-> set `userID` and `password` to `””`  
+> call `User.signin` with `username` and `password`   
+> set `username` and `password` to `””`  
 > if successful, redirect to where user was  
-> if not, `prompt: userID or password is wrong` [after some seconds (0.5s~) (depending on implementation of User in Django backend)]  
+> if not, `prompt: username or password is wrong` [after some seconds (0.5s~) (depending on implementation of User in Django backend)]  
 
 ##### signup
 * onClickUsernameValidate
 > call `User.validateUsername` with `username`  
-* onClickUserIDValidate
-> call `User.validateID` with `userID`  
+* onClickNicknameValidate
+> call `User.validateNickname` with `nickname`  
+* onClickEmailValidate
+> call `User.validateEmail` with `email` 
 * onClickConfirm
-> call `User.signup` with `username`, `userID`, `password`, `passwordConfirm`  
+> call `User.signup` with `username`, `nickname`, `email`, `password`, `passwordConfirm`  
 * onChangeUsername
 > set `User.usernameValidated` to `False`  
-* onChangeUserID
-> set `User.userIDValidated` to `False`  
+* onChangeNickname
+> set `User.nicknameValidated` to `False`  
+* onChangeEmail
+> set `User.emailValidated` to `False`  
 Note:	beware of concurrency errors with other users!
 		even with validate buttons, `sameUserIDError`, `sameUsernameError` could happen
 
@@ -158,38 +162,6 @@ Note:	not using `componentWillUnmount` because of timing issue
 		`constructor` is called before `componentWillUnmount`
 Note:	on refresh, `sessionStorage.searchOptions` is initialized
 
-##### articleDetail
-* constructor
-> call `Article.clear`  
-> call `Article.fetch` with `articleID`  
-* boardName: link
-> redirect to `/{boardName}`  
-* onClickLikeButton
-> call `Article.like`  
-* onClickDislikeButton
-> call `Article.dislike`  
-* onClickEditButton
-> redirect to `/{boardName}/{articleID}/edit`  
-* onClickDeleteButton
-> prompt popup to make sure to delete  
-> yes -> call `Article.delete` and redirect to `/{boardName}`  
-> no -> nothing happens  
-Note:	not using `componentWillUnmount` because of timing issue
-		`constructor` is called before `componentWillUnmount`
-
-##### articleCreate
-* constructor
-> call `Article.clear`  
-> call `Article.fetch` with `articleID`  
-* boardName: link
-> redirect to `/{boardName}`  
-* onClickConfirmButton
-> call `Article.post` with `articleTitle`, `articleContent`  
-> redirect to `/{boardName}/{articleID}`  
-* block if user is leaving to make sure
-> [reactjs - Detecting user leaving page with react-router - Stack Overflow](https://stackoverflow.com/questions/32841757/detecting-user-leaving-page-with-react-router)  
-Note:	not using `componentWillUnmount` because of timing issue
-		`constructor` is called before `componentWillUnmount`
 
 ##### articleEdit
 * constructor
@@ -210,57 +182,73 @@ Note:	not using `componentWillUnmount` because of timing issue
 > TBD (requires user information(username))  
 * onClickUsernameValidate
 > call `User.validateUsername` with `username`  
+* onClickUsernameValidate
+> call `User.validateNickname` with `nickname`
+* onClickUsernameValidate
+> call `User.validateEmail` with `email`    
 * onClickConfirm
-> call `User.signup` with `username`, `userID`, `password`, `passwordConfirm`  
+> call `User.changeInfo` with `username`, `nickname`, `password`, `passwordConfirm`  
 * destructor (componentWillUnmount)
 > TBD (requires constructor)  
 Note:	beware of concurrency errors with other users!
 		even with validate buttons, `sameUsernameError` could happen
+
 #### Components
 
-##### navbar
-* onClickSidebar
-> (depends on implementation of sideBar)  
-> opens up sideBar (slide over)  
-* home: link
-> redirect to `/chat`  
-
-##### sideBar
-* ask: link
-> redirect to `/chat`  
-* community: link
-> redirect to `/boards`  
-* about: link
-> redirect to `/about`  
-
-##### sideBarAccount
-* onClickSignin
-> redirect to `/signin`  
-* onClickSignup
-> redirect to `/signup`  
-* onClickAccountInfo
-> redirect to `/account`  
-* onClickSignout
-> call `User.signout`  
-> close sideBar or refresh  
-Note:	in edit or create, if user signs out, what would & should happen?
-
-##### simpleBoardEntry
+##### articleDetail
+* constructor
+> call `Article.clear`  
+> call `Article.fetch` with `articleID`  
+> call `Comment.fetch` with `articleID`
 * boardName: link
 > redirect to `/{boardName}`  
+* onClickLikeButton
+> call `Article.like`  
+* onClickDislikeButton
+> call `Article.dislike`  
+* onClickEditButton
+> redirect to `/{boardName}/{articleID}/edit`  
+* onClickDeleteButton
+> prompt popup to make sure to delete  
+> yes -> call `Article.delete` and redirect to `/{boardName}`  
+> no -> nothing happens  
+* onClickPostCommentButton
+> call `Comment.write`
 
-##### boardPartition
-* boardPartitions: pagination
-> update `sessionStorage.searchOptions.currentPageNumber`  
-> call `Article.fetchList`  
-
-##### boardEntry
-* boardEntry: link
+##### articleCreate
+* constructor
+> call `Article.clear`  
+> call `Article.fetch` with `articleID`  
+* boardName: link
 > redirect to `/{boardName}`  
+* onClickConfirmButton
+> call `Article.post` with `articleTitle`, `articleContent`  
+> redirect to `/{boardName}/{articleID}`  
+* block if user is leaving to make sure
+> [reactjs - Detecting user leaving page with react-router - Stack Overflow](https://stackoverflow.com/questions/32841757/detecting-user-leaving-page-with-react-router)  
 
-##### simpleArticleEntry
-* articleTitle: link
-> redirect to `/{boardName}/{chosen article ID}`  
+##### CustomNavbar
+* onClickChat
+> redirect to `/chat`
+* onClickCommunityMain
+> redirect to `/boards`
+* onClickAll
+> redirect to `/boards/all`
+* onClickHot
+> redirect to `/boards/hot`
+* onClickSignin
+> redirect to `/signin`
+* onClickAccount
+> redirect to `/account`
+* onClickSignup
+> redirect to `/signup`
+* onClickSignout
+> call `User.signout`
+
+##### IncomingMessage
+* parseIncomingMessage
+
+##### OutgoingMessage
 
 ##### articleEntry
 * articleTitle: link
