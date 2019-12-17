@@ -304,10 +304,19 @@ And relations between react containers and redux states are as follows:
 > dispatch with `VOTE` and update `article`, `articleList`, `articleListAll`, `articleListHot` of redux state
 
 ##### Chat
-* send
-> send backend `question`  
-> update `chatHistory` and `chatAck`  
-
+* getMessage
+> internal function for dispatching `RCV_QUESTION`
+* sendMessage
+> set senderID with CSRF token in cookie
+>  `POST /webhooks${lang}/rest/webhook`<br>
+> dispatch with `SEND_QUESTION` and `RCV_QUDSTION`<br>
+> update chatHistory of redux state
+* clearChatHistory
+> dispatch with `CLEAR_CHAT_HISTORY`<br>
+> reset `chatHistory` of redux state
+* fetchCategory
+> `GET /api/category/`<br>
+> dispatch with `CHAT_CATEGORY` and set `engCategory`, `korCategory` of redux state
 ##### Comment
 * fetchComment
 > send backend `articleId`  
