@@ -305,19 +305,19 @@ And relations between react containers and redux states are as follows:
 
 ##### Comment
 * fetchComment
-> send backend `articleId`
-> update `commentList` data
+> send backend `articleId`  
+> update `commentList` data  
 * clearComment
-> clear `commentList` data
+> clear `commentList` data  
 * postComment
-> send backend `articleId, content`
+> send backend `articleId, content`  
 > update `commentList` data
 * editComment
-> send backend `articleId, commentId, content`
-> update `commentList` data
-* deleteComment
-> send backend `articleId, commentId`
-> update `commentList` data
+> send backend `articleId, commentId, content`  
+> update `commentList` data  
+* deleteComment  
+> send backend `articleId, commentId`  
+> update `commentList` data  
 
 
 ### Backend Design
