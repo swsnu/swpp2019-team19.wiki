@@ -160,64 +160,38 @@ And relations between react containers and redux states are as follows:
 
 #### Components
 
-##### articleDetail
-* constructor
-> call `Article.clear`  
-> call `Article.fetch` with `articleID`  
-> call `Comment.fetch` with `articleID`
-* boardName: link
-> redirect to `/{boardName}`  
-* onClickLikeButton
-> call `Article.like`  
-* onClickDislikeButton
-> call `Article.dislike`  
-* onClickEditButton
-> redirect to `/{boardName}/{articleID}/edit`  
-* onClickDeleteButton
-> prompt popup to make sure to delete  
-> yes -> call `Article.delete` and redirect to `/{boardName}`  
-> no -> nothing happens  
-* onClickPostCommentButton
-> call `Comment.write`
+##### ArticleCreate
+* onClick create-article-button
+> if given `id` is not default value (intended behavior is `post`), call postArticle<br>
+> if not, call editArticle
+> 
+##### ArticleDetail
+* tagToDescription
+> make description string from given tag
+* makeCommentEntry
+> return <Comment> wrapped in <Modal.Footer>
+* voteHandler
+> if not logged in, popup <Alert> <br>
+> if logged in, call like or dislike depending on input
+* commentHandler
+> if not logged in, popup <Alert> <br>
+> if logged in, call postComment and reset input comment string
+* dropdownItemFactory
+> make <DropdownItem> with given name
 
-##### articleCreate
-* constructor
-> call `Article.clear`  
-> call `Article.fetch` with `articleID`  
-* boardName: link
-> redirect to `/{boardName}`  
-* onClickConfirmButton
-> call `Article.post` with `articleTitle`, `articleContent`  
-> redirect to `/{boardName}/{articleID}`  
-* block if user is leaving to make sure
-> [reactjs - Detecting user leaving page with react-router - Stack Overflow](https://stackoverflow.com/questions/32841757/detecting-user-leaving-page-with-react-router)  
+##### ArticleEntry
+* tagToBg
+> return background-setting string with given tag
+* onClick article-entry
+> call fetchComment, fetchArticle and show <ArticleDetail>
 
 ##### CustomNavbar
-* onClickChat
-> redirect to `/chat`
-* onClickCommunityMain
-> redirect to `/boards`
-* onClickAll
-> redirect to `/boards/all`
-* onClickHot
-> redirect to `/boards/hot`
-* onClickSignin
-> redirect to `/signin`
-* onClickAccount
-> redirect to `/account`
-* onClickSignup
-> redirect to `/signup`
-* onClickSignout
-> call `User.signout`
+* makeNavLink
+> make <Nav.Link> with given url and display string
 
 ##### IncomingMessage
-* parseIncomingMessage
-
-##### OutgoingMessage
-
-##### articleEntry
-* articleTitle: link
-> redirect to `/{boardName}/{chosen article ID}`  
+* parseIncomingText
+> return parsed response text with <br> to make newline
 
 #### Redux (actions, reducers)
 
