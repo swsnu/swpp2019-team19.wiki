@@ -223,41 +223,40 @@ And relations between react containers and redux states are as follows:
 
 ##### User
 * fetchUser
-> `GET /api/account/`
-> set sessionStorage with response nickname
-> set loadingUser to false
-> store response in redux store
+> `GET /api/account/`<br>
+> set sessionStorage with response nickname<br>
+> set loadingUser to false<br>
+> store response in redux store<br>
 * signin
-> `POST /api/signin/`
-> if error, dispatch with `SIGN_IN_FAIL` and set corresponding flags in redux state
-> if not, {
->   set sessionStorage with sessionid in Cookie, input username
->   `GET /api/account/`
->   set sessionStorage with response nickname
->   dispatch with `SIGN_IN` and set corresponding flags in redux state
->   redirect to `/boards`
-> }
+> `POST /api/signin/`<br>
+> if error, dispatch with `SIGN_IN_FAIL` and set corresponding flags in redux state<br>
+> if not, {<br>
+>   set sessionStorage with sessionid in Cookie, input username<br>
+>   `GET /api/account/`<br>
+>   set sessionStorage with response nickname<br>
+>   dispatch with `SIGN_IN` and set corresponding flags in redux state<br>
+>   redirect to `/boards`<br>
+> }<br>
 * signout
-> clear used sessionStorage
-> `GET /api/signout/` , dispatch with `SIGN_OUT` and set corresponding flags in redux state
+> clear used sessionStorage<br>
+> `GET /api/signout/` , dispatch with `SIGN_OUT` and set corresponding flags in redux state<br>
 * signup
-> `POST /api/signup/`
-> if error, {
->   dispatch with corresponding error flag (`SIGN_UP_CREATE_FAIL` or `SIGN_UP_SUBMIT_FAIL`)
->   set corresponding flags in redux state
+> `POST /api/signup/`<br>
+> if error, {<br>
+>   dispatch with corresponding error flag (`SIGN_UP_CREATE_FAIL` or `SIGN_UP_SUBMIT_FAIL`)<br>
+>   set corresponding flags in redux state<br>
 > }
-> if not, dispatch with `SIGN_UP` and set corresponding flags in redux state
+> if not, dispatch with `SIGN_UP` and set corresponding flags in redux state<br>
 * changeInfo
-> `PUT /api/account/`
-> if error, {
->   dispatch with corresponding error flag (`CHANGE_INFO_DUPLICATE_NICKNAME` or `CHANGE_INFO_WRONG_PASSWORD`)
->   set corresponding flags in redux state
-> }
-> if not, dispatch with `CHANGE_INFO` and set corresponding flags in redux state
+> `PUT /api/account/`<br>
+> if error, {<br>
+>   dispatch with corresponding error flag (`CHANGE_INFO_DUPLICATE_NICKNAME` or `CHANGE_INFO_WRONG_PASSWORD`)<br>
+>   set corresponding flags in redux state<br>
+> }<br>
+> if not, dispatch with `CHANGE_INFO` and set corresponding flags in redux state<br>
 * clearUser
-> clear used sessionStorage
-> dispatch with `CLEAR_USER` and set corresponding flags in redux state
-
+> clear used sessionStorage<br>
+> dispatch with `CLEAR_USER` and set corresponding flags in redux state<br>
 
 ##### Article
 * post
