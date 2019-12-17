@@ -1,4 +1,4 @@
-ver 1.0.0 (2019-10-18)
+ver 1.1.0 (2019-12-17)
 
 ## Team Information
 Minjun Kim | Myeonghwan Ahn | Seongmin Park | Sungbin Park
