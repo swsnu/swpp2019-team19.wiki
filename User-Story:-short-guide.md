@@ -10,11 +10,11 @@ So that  I can use SNUBot well or efficiently.
 > - type: text
 
 ### Button
-* detail link
-> - to redirect page to detail explanation
+* make suggestion link
+> - to redirect board page
 
 ### Acceptance test:
 1. user enters SNUBot site.
 2. user can find the short guide on chat box.
-3. user can find the short guide which have some example question and links to detailed explanation about how-to-use.
-4. if user submits some questions, short guide will disappear.
+3. user can find the short guide which have some example question randomly and click button to suggest some idea to SNUBot. 
+4. if user submits some questions, short guide will disappear and answer appears
