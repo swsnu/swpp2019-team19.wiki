@@ -222,23 +222,42 @@ And relations between react containers and redux states are as follows:
 #### Redux (actions, reducers)
 
 ##### User
+* fetchUser
+> `GET /api/account/`
+> set sessionStorage with response nickname
+> set loadingUser to false
+> store response in redux store
 * signin
-> send backend signin, `userID` and `password`
-> update `idToken`, `loggedIn`, `loginAck`
+> `POST /api/signin/`
+> if error, dispatch with `SIGN_IN_FAIL` and set corresponding flags in redux state
+> if not, {
+>   set sessionStorage with sessionid in Cookie, input username
+>   `GET /api/account/`
+>   set sessionStorage with response nickname
+>   dispatch with `SIGN_IN` and set corresponding flags in redux state
+>   redirect to `/boards`
+> }
 * signout
-> send backend signout  
-> update `idToken`, `loggedIn`, `loginAck`  
+> clear used sessionStorage
+> `GET /api/signout/` , dispatch with `SIGN_OUT` and set corresponding flags in redux state
 * signup
-> send backend signup, `username`, `userID` and `password`  
-* validateUsername
-> send backend `username`  
-> set `usernameValidated` to `True` if successful  
-* validateUserID
-> send backend `userID`  
-> set `userIDValidated` to `True` if successful  
+> `POST /api/signup/`
+> if error, {
+>   dispatch with corresponding error flag (`SIGN_UP_CREATE_FAIL` or `SIGN_UP_SUBMIT_FAIL`)
+>   set corresponding flags in redux state
+> }
+> if not, dispatch with `SIGN_UP` and set corresponding flags in redux state
 * changeInfo
-> send backend update, `userID`, `username` and `password`  
-> update `idToken`  
+> `PUT /api/account/`
+> if error, {
+>   dispatch with corresponding error flag (`CHANGE_INFO_DUPLICATE_NICKNAME` or `CHANGE_INFO_WRONG_PASSWORD`)
+>   set corresponding flags in redux state
+> }
+> if not, dispatch with `CHANGE_INFO` and set corresponding flags in redux state
+* clearUser
+> clear used sessionStorage
+> dispatch with `CLEAR_USER` and set corresponding flags in redux state
+
 
 ##### Article
 * post
