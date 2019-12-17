@@ -312,6 +312,22 @@ Note:	beware of concurrency errors with other users!
 > send backend `question`  
 > update `chatHistory` and `chatAck`  
 
+##### Comment
+* fetchComment
+> send backend `articleId`
+> update `commentList` data
+* clearComment
+> clear `commentList` data
+* postComment
+> send backend `articleId, content`
+> update `commentList` data
+* editComment
+> send backend `articleId, commentId, content`
+> update `commentList` data
+* deleteComment
+> send backend `articleId, commentId`
+> update `commentList` data
+
 
 ### Backend Design
 
