@@ -258,6 +258,14 @@ And relations between react containers and redux states are as follows:
 > clear used sessionStorage<br>
 > dispatch with `CLEAR_USER` and set corresponding flags in redux state<br>
 
+##### admin
+* updateServer
+> `GET /rasa_kor/makefile/`<br>
+> `GET /rasa_eng/makefile/`<br>
+> `GET /admin_command/update/`<br>
+* updateModel
+> `GET /admin_command/replace`<br>
+
 ##### Article
 * post
 > send backend post, `articleTitle`, `articleContent`  
