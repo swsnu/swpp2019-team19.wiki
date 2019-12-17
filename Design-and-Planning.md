@@ -319,19 +319,19 @@ And relations between react containers and redux states are as follows:
 > dispatch with `CHAT_CATEGORY` and set `engCategory`, `korCategory` of redux state
 ##### Comment
 * fetchComment
-> send backend `articleId`  
-> update `commentList` data  
+> `GET /api/comment/${id}/`<br>
+> dispatch with `FETCH_COMMENT` and update `commentList` of redux state
 * clearComment
-> clear `commentList` data  
+> dispatch with `CLEAR_COMMENT` and reset `commentList` of redux state
 * postComment
-> send backend `articleId, content`  
-> update `commentList` data
+> `POST /api/comment/${articleId}/`<br>
+> dispatch with `POST_COMMENT` and update `commentList` of redux state
 * editComment
-> send backend `articleId, commentId, content`  
-> update `commentList` data  
+> `PUT /api/comment/${articleId}/`<br>
+> dispatch with `EDIT_COMMENT` and update `commentList` of redux state
 * deleteComment  
-> send backend `articleId, commentId`  
-> update `commentList` data  
+> `DEL /api/comment/${articleId}/`<br>
+> dispatch with `DELETE_COMMENT` and update `commentList` of redux state
 
 
 ### Backend Design
