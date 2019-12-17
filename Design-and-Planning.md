@@ -88,110 +88,75 @@ And relations between react containers and redux states are as follows:
 ### Algorithms
 
 #### Containers
-
-##### common to redux-connected containers
-> receive backend response on `props` with lifecycle methods `componentWillReceiveProps` or `getDerivedStateFromProps`  
-
-##### chat
-* onClickSubmit
-> call `Chat.send` with `question`  
-> set `question` to `""`  
-
-##### communityMain
+##### Chat
 * constructor
-> call `Article.clearList`  
-> set `sessionStorage.searchOptions` to `main_init`  
-> call `Article.fetchList`  
-Note:	not using `componentWillUnmount` because of timing issue
-		`constructor` is called before `componentWillUnmount`
+> initialize local state
+> call clearChatHistory and fetchCategory
+* componentDidUpdate
+> call scrollToBottom
+* chatLog
+> lambda on chatHistory; if message is from user, return <OutgoingMessage>. else, return <IncomingMessage>
+* parseCategory
+> lambda on category; wrap category object in <p>
+* shortGuide
+> lambda on categoryList; call parseCategory for every category
 
-##### signin
-* onClickSignupButton
-> redirect to `/signup`  
-* onClickSigninButton
-> call `User.signin` with `username` and `password`   
-> set `username` and `password` to `””`  
-> if successful, redirect to where user was  
-> if not, `prompt: username or password is wrong` [after some seconds (0.5s~) (depending on implementation of User in Django backend)]  
-
-##### signup
-* onClickUsernameValidate
-> call `User.validateUsername` with `username`  
-* onClickNicknameValidate
-> call `User.validateNickname` with `nickname`  
-* onClickEmailValidate
-> call `User.validateEmail` with `email` 
-* onClickConfirm
-> call `User.signup` with `username`, `nickname`, `email`, `password`, `passwordConfirm`  
-* onChangeUsername
-> set `User.usernameValidated` to `False`  
-* onChangeNickname
-> set `User.nicknameValidated` to `False`  
-* onChangeEmail
-> set `User.emailValidated` to `False`  
-Note:	beware of concurrency errors with other users!
-		even with validate buttons, `sameUserIDError`, `sameUsernameError` could happen
-
-##### boardDetail
+##### CommunityMain
 * constructor
-> call `Article.clearList`  
-> set `sessionStorage.searchOptions` to `detail_init(boardName)`  
-> call `Article.fetchList`  
-* boardName: link
-> redirect to `/{boardName}`  
-* onClickFilter
-> set `sessionStorage.searchOptions.filter` as chosen  
-> set `sessionStorage.searchOptions.currentPageNumber` to `detail_init.currentPageNumber`  
-> call `Article.fetchList`  
-* onChangeSortCriteria
-> (depends on implementation of dropdown)  
-* onClickSortButton
-> set `sessionStorage.searchOptions.sortCriteria` as chosen  
-> set `sessionStorage.searchOptions.currentPageNumber` to `detail_init.currentPageNumber`  
-> call `Article.fetchList`  
-* onChangeSearchCriteria
-> (depends on implementation of dropdown)  
-* onClickSearchButton
-> set `sessionStorage.searchOptions.searchCriteria` as chosen  
-> set `sessionStorage.searchOptions.searchKeyword` with `searchKeyword`  
-> set `sessionStorage.searchOptions.currentPageNumber` to `detail_init.currentPageNumber`  
-> call `Article.fetchList`   
-* onClickCreateButton
-> redirect to `/{boardName}/create`  
-Note:	not using `componentWillUnmount` because of timing issue
-		`constructor` is called before `componentWillUnmount`
-Note:	on refresh, `sessionStorage.searchOptions` is initialized
+> call fetchAllBoard and fetchHotBoard
+* articleParser
+> wrap article in <ArticleEntry>
 
-
-##### articleEdit
+##### BoardDetail
 * constructor
-> call `Article.clear`  
-> call `Article.fetch` with `articleID`  
-* onClickBoardName
-> redirect to `/{boardName}`  
-* onClickConfirmButton
-> call `Article.edit` with `articleTitle`, `articleContent`  
-> redirect to `/{boardName}/{articleID}`  
-* block if user is leaving to make sure
-> [reactjs - Detecting user leaving page with react-router - Stack Overflow](https://stackoverflow.com/questions/32841757/detecting-user-leaving-page-with-react-router)  
-Note:	not using `componentWillUnmount` because of timing issue
-		`constructor` is called before `componentWillUnmount`
+> initialize local state
+> call fetchArticles
+* statusToSelected
+> used to separate selected button from not-selected button
+* setAndFetch
+> set filter as given and call fetchArticles
+* makeArticleEntry
+> wrap article in <ArticleEntry>
+* buttonFactory
+> make <Button> with given name
+* dropdownItemFactory
+> make <DropdownItem> with given type and name
 
-##### accountInformation
+##### Signup
 * constructor
-> TBD (requires user information(username))  
-* onClickUsernameValidate
-> call `User.validateUsername` with `username`  
-* onClickUsernameValidate
-> call `User.validateNickname` with `nickname`
-* onClickUsernameValidate
-> call `User.validateEmail` with `email`    
-* onClickConfirm
-> call `User.changeInfo` with `username`, `nickname`, `password`, `passwordConfirm`  
-* destructor (componentWillUnmount)
-> TBD (requires constructor)  
-Note:	beware of concurrency errors with other users!
-		even with validate buttons, `sameUsernameError` could happen
+> initialize local state
+> if logged in, redirect to previous page
+* pushHandler
+> redirect to `/signin` if signup was successful (called after signup is done)
+* SignupHandler
+> check conditions
+> if conditions are met, call signup
+* errorToAlert
+> make error message from error status in props and local state
+
+##### Signin
+* constructor
+> initialize local state
+> if logged in, redirect to previous page
+* SigninHandler
+> empty out input password and call signin
+
+##### AccountInformation
+* constructor
+> initialize local state
+> if not logged in, redirect to `/signin`
+> if logged in, call fetchUser
+* componentWillReceiveProps
+> if not logged in, redirect to `/signin`
+> if fetchUser is complete, set local state
+> if changeInfo is complete, call signout and redirect to `/signin`
+* ChangeInfoHandler
+> check conditions
+> if conditions are not met, set error conditions on local state
+> if conditions are met, reset error conditions and call changeInfo
+* errorToAlert
+> make error messages from error status in props and local state
+
 
 #### Components
 
